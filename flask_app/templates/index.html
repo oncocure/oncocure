@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OncoCure — Flask Open-Source Registry</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; color: #0f172a;">
+    <header style="border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 24px;">
+      <h1 style="margin: 0; font-size: 28px;">OncoCure</h1>
+      <p style="margin: 6px 0 0; color: #475569;">
+        Open-source cancer treatment registry · {{ config.contactEmail }} · GitHub: {{ config.githubRepo }}
+      </p>
+    </header>
+    <main>
+      <h2>Latest Effective Treatments ({{ treatments | length }})</h2>
+      {% if treatments %}
+        <ul>
+          {% for t in treatments %}
+            <li><strong>{{ t.name }}</strong> ({{ t.cancer_type }}) — {{ t.effectiveness_headline }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #64748b;">No treatment entries yet. Add records to <code>data/treatments.json</code> or POST to <code>/api/treatments</code>.</p>
+      {% endif %}
+
+      <h2>Research Papers ({{ papers | length }})</h2>
+      {% if papers %}
+        <ul>
+          {% for p in papers %}
+            <li><strong>{{ p.title }}</strong> — {{ p.authors }} ({{ p.journal_year }})</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #64748b;">No research papers added yet.</p>
+      {% endif %}
+
+      <h2>AI &amp; Protein Tools ({{ tools | length }})</h2>
+      {% if tools %}
+        <ul>
+          {% for tool in tools %}
+            <li><strong>{{ tool.name }}</strong> ({{ tool.category }}) — {{ tool.plain_purpose }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #64748b;">No AI or protein tools registered yet.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>

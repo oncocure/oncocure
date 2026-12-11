@@ -1,0 +1,6 @@
+{
+  "name": "OncoCure",
+  "description": "Open-source cancer treatment effectiveness registry, research archive, and AI/protein tools platform for patients and researchers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
