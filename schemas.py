@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import re
 from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
@@ -20,7 +21,7 @@ class TreatmentRecord(BaseModel):
         "Phase II Trial",
         "Phase I / Preclinical",
     ]
-    effectiveness_headline: str = Field(..., min_length=2)
+    effectiveness_headline: str = Field(..., min_length=3)
     plain_summary: str = Field(..., min_length=10)
     clinical_mechanism: str = Field(..., min_length=10)
     primary_endpoint: str = Field(..., min_length=2)
@@ -65,3 +66,14 @@ class ToolRecord(BaseModel):
     created_at: str = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
+
+
+def normalize_github_slug(raw: str) -> Optional[str]:
+    cleaned = re.sub(r"^https?://(www\.)?github\.com/", "", raw.strip(), flags=re.IGNORECASE)
+    cleaned = re.sub(r"\.git$", "", cleaned, flags=re.IGNORECASE).strip("/")
+    parts = [p for p in cleaned.split("/") if p]
+    if len(parts) != 2:
+        return None
+    if not re.match(r"^[A-Za-z0-9_.-]+$", parts[0]) or not re.match(r"^[A-Za-z0-9_.-]+$", parts[1]):
+        return None
+    return f"{parts[0]}/{parts[1]}"

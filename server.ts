@@ -2,7 +2,6 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import type {
   FlaskFileEntry,
   GithubRepoStats,
@@ -20,7 +19,8 @@ import {
 
 const ROOT_DIR = process.cwd();
 const DATA_DIR = path.join(ROOT_DIR, 'data');
-const FLASK_DIR = path.join(ROOT_DIR, 'flask_app');
+const TEMPLATES_DIR = path.join(ROOT_DIR, 'templates');
+const STATIC_DIR = path.join(ROOT_DIR, 'static');
 
 const DEFAULT_CONFIG: SiteConfig = {
   githubRepo: 'oncocure/oncocure',
@@ -52,11 +52,11 @@ async function writeJsonFile<T>(filename: string, payload: T): Promise<void> {
 
 async function collectFlaskFiles(): Promise<FlaskFileEntry[]> {
   const candidatePaths = [
-    { rel: 'flask_app/app.py', lang: 'python' },
-    { rel: 'flask_app/schemas.py', lang: 'python' },
-    { rel: 'flask_app/requirements.txt', lang: 'text' },
-    { rel: 'flask_app/templates/index.html', lang: 'html' },
-    { rel: 'flask_app/README.md', lang: 'markdown' },
+    { rel: 'app.py', lang: 'python' },
+    { rel: 'schemas.py', lang: 'python' },
+    { rel: 'requirements.txt', lang: 'text' },
+    { rel: 'templates/index.html', lang: 'html' },
+    { rel: 'README.md', lang: 'markdown' },
   ];
 
   const entries: FlaskFileEntry[] = [];
@@ -71,9 +71,10 @@ async function collectFlaskFiles(): Promise<FlaskFileEntry[]> {
   return entries;
 }
 
-async function startServer(): Promise<void> {
+function startServer(): void {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+  app.use('/static', express.static(STATIC_DIR));
 
   app.get('/api/registry', async (_req, res) => {
     const [treatments, papers, tools, config] = await Promise.all([
@@ -263,7 +264,7 @@ async function startServer(): Promise<void> {
   app.get('/api/flask-bundle', async (_req, res) => {
     const files = await collectFlaskFiles();
     res.json({
-      root: FLASK_DIR,
+      root: ROOT_DIR,
       files,
     });
   });
@@ -287,24 +288,13 @@ async function startServer(): Promise<void> {
     });
   });
 
-  const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distDir = path.join(ROOT_DIR, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
-  }
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(TEMPLATES_DIR, 'index.html'));
+  });
 
   const port = Number(process.env.PORT || 3000);
   app.listen(port, '0.0.0.0', () => {
-    console.log(`OncoCure server listening on http://localhost:${port}`);
+    console.log(`OncoCure preview server serving Flask templates & static assets on http://localhost:${port}`);
   });
 }
 

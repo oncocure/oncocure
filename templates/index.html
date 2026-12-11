@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OncoCure — Open-Source Cancer Treatment &amp; Research Registry</title>
+    <meta name="description" content="Open-source Flask platform for cancer treatment effectiveness, primary research papers, and AI/protein tools for everyone and professionals." />
+    <meta property="og:title" content="OncoCure — Open-Source Cancer Treatment &amp; Research Registry" />
+    <meta property="og:description" content="The latest cancer treatments, explained for everyone and open to clinical contributors." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand-wordmark">OncoCure</a>
+
+        <nav aria-label="Primary navigation" class="primary-nav">
+          <a href="#treatments">Treatments</a>
+          <a href="#papers">Papers</a>
+          <a href="#ai-protein">AI &amp; Protein</a>
+          <a href="#flask-github">Flask &amp; GitHub</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="treatment">Contribute</button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile navigation">
+        <a href="#treatments">Treatments</a>
+        <a href="#papers">Papers</a>
+        <a href="#ai-protein">AI &amp; Protein</a>
+        <a href="#flask-github">Flask &amp; GitHub</a>
+        <a href="#about">About</a>
+        <button type="button" class="btn btn-primary" data-open-modal="treatment">Contribute</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="kicker">Open-Source Oncology Knowledge Platform</p>
+              <h1 class="hero-title">The latest cure &amp; treatments for cancer, open to everyone.</h1>
+              <p id="hero-motto" class="hero-desc">
+                The latest cancer treatments, explained for everyone and open to clinical science. Read verified therapies in plain language, inspect clinical endpoints and research papers, and explore AI &amp; protein tools built to accelerate discovery.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#treatments" class="btn btn-primary">Explore Latest Treatments &rarr;</a>
+                <button type="button" class="btn btn-outline" data-open-modal="treatment">Contribute Research</button>
+                <a id="hero-github-link" href="https://github.com/oncocure/oncocure" target="_blank" rel="noreferrer" class="btn btn-subtle font-mono">
+                  &#9734; <span id="hero-stars-label">Star on GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <img src="/static/images/hero_molecular_structure.jpg" alt="Scientific visualization of a therapeutic monoclonal antibody engaging a target protein structure" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <p class="kpi-label">Latest Treatments</p>
+              <p id="kpi-treatments" class="kpi-value tabular-nums" data-testid="kpi-treatments">0</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Research Papers</p>
+              <p id="kpi-papers" class="kpi-value tabular-nums" data-testid="kpi-papers">0</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">AI &amp; Protein Tools</p>
+              <p id="kpi-tools" class="kpi-value tabular-nums" data-testid="kpi-tools">0</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Backend Framework</p>
+              <p class="kpi-value">Flask + JSON</p>
+            </div>
+          </div>
+
+          <div id="global-load-error" class="alert-error hidden" role="alert"></div>
+        </div>
+      </section>
+
+      <section id="treatments" class="section section-white">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker">01. First-Page Evidence Registry</p>
+              <h2 class="section-title">Latest Effective Treatments</h2>
+              <p id="treatments-subtitle" class="section-subtitle">
+                Clear, plain-language summaries of verified cancer therapies, showing who they help and how effective they are.
+              </p>
+            </div>
+
+            <div class="toolbar-actions">
+              <div class="segmented-control" role="group" aria-label="Reading view mode">
+                <button type="button" id="mode-everyone-btn" class="segmented-btn active" aria-pressed="true">For Everyone</button>
+                <button type="button" id="mode-pro-btn" class="segmented-btn" aria-pressed="false">For Professionals</button>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-modal="treatment">+ Add Treatment</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <label for="treatment-search" class="sr-only">Search treatments by name, cancer type, or protein target</label>
+              <input id="treatment-search" type="search" placeholder="Filter by therapy, cancer type, or target..." />
+            </div>
+
+            <div class="filter-tabs" role="group" aria-label="Treatment modality filter">
+              <button type="button" class="filter-tab active" data-modality="all">All Modalities</button>
+              <button type="button" class="filter-tab" data-modality="Immunotherapy & CAR-T">Immunotherapy &amp; CAR-T</button>
+              <button type="button" class="filter-tab" data-modality="Targeted Small Molecule">Targeted Small Molecule</button>
+              <button type="button" class="filter-tab" data-modality="mRNA & Cancer Vaccine">mRNA &amp; Cancer Vaccine</button>
+              <button type="button" class="filter-tab" data-modality="Protein & Gene Editing">Protein &amp; Gene Editing</button>
+              <button type="button" class="filter-tab" data-modality="Radiation & Combination">Radiation &amp; Combination</button>
+            </div>
+          </div>
+
+          <div id="treatments-container"></div>
+        </div>
+      </section>
+
+      <section id="papers" class="section section-slate">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker">02. Open Literature Archive</p>
+              <h2 class="section-title">Research Papers &amp; Clinical Studies</h2>
+              <p id="papers-subtitle" class="section-subtitle">
+                Every scientific paper indexed here pairs a verified source DOI with an everyday summary anyone can read.
+              </p>
+            </div>
+
+            <div class="toolbar-actions">
+              <div class="search-wrap" style="width:16rem;">
+                <label for="paper-search" class="sr-only">Search research papers</label>
+                <input id="paper-search" type="search" placeholder="Search papers or authors..." style="background:var(--bg-white);" />
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-modal="paper">+ Add Research Paper</button>
+            </div>
+          </div>
+
+          <div id="papers-container"></div>
+        </div>
+      </section>
+
+      <section id="ai-protein" class="section section-white">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker">03. Computational Oncology &amp; Structural Biology</p>
+              <h2 class="section-title">AI &amp; Protein Tools Workbench</h2>
+              <p id="ai-subtitle" class="section-subtitle">
+                Explore how artificial intelligence and protein-folding tools help scientists design targeted cancer medicines—and inspect a real protein sequence right here.
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-dark btn-sm" data-open-modal="tool">+ Add AI / Protein Tool</button>
+          </div>
+
+          <div class="workbench-grid">
+            <div class="workbench-left">
+              <div class="workbench-img">
+                <img src="/static/images/protein_folding_model.jpg" alt="Isometric macromolecular protein alpha-helix and beta-sheet complex with small-molecule ligand binding pocket" referrerpolicy="no-referrer" />
+              </div>
+              <div class="workbench-body">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <h3 style="font-size:1.125rem;font-weight:600;">Registered AI &amp; Protein Tools</h3>
+                    <span id="tools-count-label" class="font-mono tabular-nums" style="font-size:0.75rem;color:var(--text-muted);">0 tools</span>
+                  </div>
+                  <div id="tools-container"></div>
+                </div>
+                <p style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.75rem;color:#475569;">
+                  Public databases you can link in contributions: RCSB Protein Data Bank, AlphaFold DB, ClinicalTrials.gov, and Europe PMC.
+                </p>
+              </div>
+            </div>
+
+            <div class="workbench-right">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;border-bottom:1px solid var(--border);padding-bottom:1rem;">
+                <div>
+                  <h3 style="font-size:1.125rem;font-weight:600;">Interactive Protein Sequence Analyzer</h3>
+                  <p style="font-size:0.75rem;color:var(--text-muted);">Deterministic biophysical calculation from FASTA or single-letter amino acid input</p>
+                </div>
+                <div style="display:flex;gap:0.5rem;">
+                  <button type="button" id="load-tp53-btn" class="btn btn-subtle">Load TP53 Sample</button>
+                  <button type="button" id="clear-fasta-btn" class="btn btn-subtle">Clear</button>
+                </div>
+              </div>
+
+              <div style="margin-top:1rem;">
+                <label for="fasta-input" class="field-label">FASTA or Amino Acid Sequence (20 Standard IUPAC Residues)</label>
+                <textarea id="fasta-input" rows="4" class="fasta-textarea" placeholder=">Protein_Name&#10;MVLSPADKTNVKAAWGKVGA..."></textarea>
+              </div>
+
+              <div id="protein-results"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="flask-github" class="section section-slate">
+        <div class="container">
+          <div>
+            <p class="kicker">04. Open-Source Infrastructure</p>
+            <h2 class="section-title">GitHub Repository &amp; Flask Framework</h2>
+            <p class="section-subtitle">
+              Built as a pure Python Flask application reading directly from <code style="background:#e2e8f0;padding:0.1rem 0.35rem;border-radius:0.25rem;font-size:0.75rem;">data/</code> JSON files so you can curate papers, push to GitHub, and deploy anywhere.
+            </p>
+          </div>
+
+          <div class="flask-grid">
+            <div class="card">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border);padding-bottom:1rem;">
+                  <div>
+                    <p style="font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">Open-Source Repository</p>
+                    <p id="flask-repo-slug" class="font-mono" style="margin-top:0.25rem;font-size:1rem;font-weight:600;">oncocure/oncocure</p>
+                  </div>
+                  <a id="flask-github-open" href="https://github.com/oncocure/oncocure" target="_blank" rel="noreferrer" class="btn btn-subtle">Open GitHub &#8599;</a>
+                </div>
+
+                <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                  <div class="metric-box">
+                    <p class="kpi-label">&#9734; GitHub Stars</p>
+                    <p id="github-stars-count" class="kpi-value tabular-nums">—</p>
+                  </div>
+                  <div class="metric-box">
+                    <p class="kpi-label">Forks</p>
+                    <p id="github-forks-count" class="kpi-value tabular-nums">—</p>
+                  </div>
+                </div>
+
+                <p id="github-status-msg" style="margin-top:0.75rem;font-size:0.75rem;color:#475569;"></p>
+
+                <form id="github-repo-form" style="margin-top:1.25rem;">
+                  <label for="github-repo-input" class="field-label">Link Your GitHub Repository (owner/repo or URL)</label>
+                  <div style="margin-top:0.45rem;display:flex;gap:0.5rem;">
+                    <input id="github-repo-input" type="text" class="field-input font-mono" style="margin-top:0;flex:1;min-width:0;font-size:0.75rem;" placeholder="oncocure/oncocure" />
+                    <button type="submit" class="btn btn-dark btn-sm">Sync Repo</button>
+                  </div>
+                  <p id="repo-save-msg" style="margin-top:0.4rem;font-size:0.75rem;color:#475569;"></p>
+                </form>
+              </div>
+
+              <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <a href="/api/export/github-json" download="oncocure-data-bundle.json" class="btn btn-outline btn-sm">Export JSON Bundle</a>
+                <span id="footer-license-email" class="font-mono" style="font-size:0.75rem;color:var(--text-muted);">MIT License · info.oncocure@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="code-viewer">
+              <div class="code-toolbar">
+                <div id="flask-file-tabs" class="filter-tabs" role="tablist" aria-label="Flask framework files"></div>
+                <button type="button" id="copy-flask-btn" class="btn btn-subtle">Copy File</button>
+              </div>
+              <pre class="code-pre"><code id="flask-code-content">Loading Flask files...</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section section-white">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <p class="kicker">05. Mission &amp; Governance</p>
+              <h2 class="section-title">Built for Families. Open to Scientists.</h2>
+              <p style="margin-top:0.75rem;font-size:1rem;line-height:1.65;color:#475569;">
+                Cancer research moves faster than any single person can follow. OncoCure brings together verified treatment outcomes, primary research papers, and open computational protein tools under one roof—written so an everyday patient understands the science, while researchers can audit endpoints and contribute directly via GitHub.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <div class="metric-box" style="padding:1.25rem;">
+                <h3 style="font-size:1rem;font-weight:600;">For Everyday Readers</h3>
+                <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.6;color:#475569;">
+                  Switch to <strong>For Everyone</strong> mode on any section to read plain-language summaries of how a therapy works and what clinical trials showed.
+                </p>
+              </div>
+
+              <div class="metric-box" style="padding:1.25rem;">
+                <h3 style="font-size:1rem;font-weight:600;">For Clinicians &amp; Researchers</h3>
+                <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.6;color:#475569;">
+                  Submit DOIs, primary endpoints, or protein tools via the contribution form or open a Pull Request on GitHub. Contact <a href="mailto:info.oncocure@gmail.com" class="link-doi" style="font-size:0.75rem;">info.oncocure@gmail.com</a>.
+                </p>
+              </div>
+
+              <div class="col-span-2 card" style="flex-direction:row;align-items:center;gap:1rem;padding:1.25rem;">
+                <div>
+                  <p style="font-size:0.875rem;font-weight:600;">Direct Research Contact</p>
+                  <a href="mailto:info.oncocure@gmail.com" class="link-doi" style="font-size:0.75rem;">info.oncocure@gmail.com</a>
+                </div>
+                <button type="button" class="btn btn-dark btn-sm" data-open-modal="treatment">Submit Evidence</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="font-display" style="font-size:0.875rem;font-weight:600;color:var(--text-ink);">OncoCure</p>
+          <p style="margin-top:0.25rem;">Open-source educational and scientific index (MIT License). Not a substitute for licensed oncology care.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:1.25rem;">
+          <a href="mailto:info.oncocure@gmail.com" class="font-mono">info.oncocure@gmail.com</a>
+          <a id="footer-github-link" href="https://github.com/oncocure/oncocure" target="_blank" rel="noreferrer" class="font-mono">github.com/oncocure/oncocure</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="contribute-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="contribute-modal-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <h2 id="contribute-modal-title" style="font-size:1.125rem;font-weight:600;">Contribute to OncoCure</h2>
+            <p style="font-size:0.75rem;color:var(--text-muted);">Every record pairs plain-language clarity with clinical evidence and saves to <code class="font-mono">data/</code></p>
+          </div>
+          <button type="button" id="close-modal-btn" class="btn-icon-danger" aria-label="Close contribution modal" style="font-size:1.25rem;color:var(--text-muted);">&times;</button>
+        </div>
+
+        <div class="modal-tabs" role="tablist" aria-label="Contribution type">
+          <button type="button" role="tab" class="btn btn-primary btn-sm" data-modal-tab="treatment" aria-selected="true">Latest Treatment</button>
+          <button type="button" role="tab" class="btn btn-subtle" data-modal-tab="paper" aria-selected="false">Research Paper</button>
+          <button type="button" role="tab" class="btn btn-subtle" data-modal-tab="tool" aria-selected="false">AI / Protein Tool</button>
+        </div>
+
+        <form id="contribute-form" class="modal-form">
+          <div id="modal-error-banner" class="alert-error hidden" role="alert"></div>
+
+          <div id="fields-treatment" class="form-grid">
+            <div>
+              <label for="trt-name" class="field-label">Treatment or Therapy Name *</label>
+              <input id="trt-name" type="text" class="field-input" />
+              <p id="err-trt-name" class="field-error"></p>
+            </div>
+            <div>
+              <label for="trt-cancer" class="field-label">Target Cancer Type *</label>
+              <input id="trt-cancer" type="text" class="field-input" />
+              <p id="err-trt-cancer" class="field-error"></p>
+            </div>
+            <div>
+              <label for="trt-modality" class="field-label">Modality *</label>
+              <select id="trt-modality" class="field-input">
+                <option value="Immunotherapy & CAR-T">Immunotherapy &amp; CAR-T</option>
+                <option value="Targeted Small Molecule">Targeted Small Molecule</option>
+                <option value="mRNA & Cancer Vaccine">mRNA &amp; Cancer Vaccine</option>
+                <option value="Protein & Gene Editing">Protein &amp; Gene Editing</option>
+                <option value="Radiation & Combination">Radiation &amp; Combination</option>
+              </select>
+            </div>
+            <div>
+              <label for="trt-stage" class="field-label">Evidence Stage *</label>
+              <select id="trt-stage" class="field-input">
+                <option value="FDA / EMA Approved">FDA / EMA Approved</option>
+                <option value="Phase III Trial">Phase III Trial</option>
+                <option value="Phase II Trial">Phase II Trial</option>
+                <option value="Phase I / Preclinical">Phase I / Preclinical</option>
+              </select>
+            </div>
+            <div class="col-span-2">
+              <label for="trt-headline" class="field-label">Effectiveness Headline *</label>
+              <input id="trt-headline" type="text" class="field-input" placeholder="e.g., Objective response rate or progression-free survival from trial" />
+              <p id="err-trt-headline" class="field-error"></p>
+            </div>
+            <div class="col-span-2">
+              <label for="trt-plain" class="field-label">Plain-Language Summary (For Patients &amp; Families) *</label>
+              <textarea id="trt-plain" rows="2" class="field-input"></textarea>
+              <p id="err-trt-plain" class="field-error"></p>
+            </div>
+            <div class="col-span-2">
+              <label for="trt-clinical" class="field-label">Clinical &amp; Molecular Mechanism (For Professionals) *</label>
+              <textarea id="trt-clinical" rows="2" class="field-input"></textarea>
+              <p id="err-trt-clinical" class="field-error"></p>
+            </div>
+            <div>
+              <label for="trt-endpoint" class="field-label">Primary Clinical Endpoint *</label>
+              <input id="trt-endpoint" type="text" class="field-input font-mono" placeholder="e.g., PFS / OS / ORR" />
+              <p id="err-trt-endpoint" class="field-error"></p>
+            </div>
+            <div>
+              <label for="trt-protein" class="field-label">Target Protein / Biomarker (Optional)</label>
+              <input id="trt-protein" type="text" class="field-input font-mono" />
+            </div>
+            <div>
+              <label for="trt-doi" class="field-label">Source DOI or Trial URL *</label>
+              <input id="trt-doi" type="text" class="field-input font-mono" placeholder="https://doi.org/..." />
+              <p id="err-trt-doi" class="field-error"></p>
+            </div>
+            <div>
+              <label for="trt-contributor" class="field-label">Contributor Name / Handle *</label>
+              <input id="trt-contributor" type="text" class="field-input" />
+              <p id="err-trt-contributor" class="field-error"></p>
+            </div>
+          </div>
+
+          <div id="fields-paper" class="form-grid hidden">
+            <div class="col-span-2">
+              <label for="pap-title" class="field-label">Paper Title *</label>
+              <input id="pap-title" type="text" class="field-input" />
+              <p id="err-pap-title" class="field-error"></p>
+            </div>
+            <div>
+              <label for="pap-authors" class="field-label">Authors *</label>
+              <input id="pap-authors" type="text" class="field-input" />
+              <p id="err-pap-authors" class="field-error"></p>
+            </div>
+            <div>
+              <label for="pap-journal" class="field-label">Journal &amp; Year *</label>
+              <input id="pap-journal" type="text" class="field-input" />
+              <p id="err-pap-journal" class="field-error"></p>
+            </div>
+            <div>
+              <label for="pap-focus" class="field-label">Cancer Focus / Pathway *</label>
+              <input id="pap-focus" type="text" class="field-input" />
+              <p id="err-pap-focus" class="field-error"></p>
+            </div>
+            <div>
+              <label for="pap-doi" class="field-label">DOI / PubMed / arXiv URL *</label>
+              <input id="pap-doi" type="text" class="field-input font-mono" />
+              <p id="err-pap-doi" class="field-error"></p>
+            </div>
+            <div class="col-span-2">
+              <label for="pap-plain" class="field-label">Plain-Language Takeaway *</label>
+              <textarea id="pap-plain" rows="2" class="field-input"></textarea>
+              <p id="err-pap-plain" class="field-error"></p>
+            </div>
+            <div class="col-span-2">
+              <label for="pap-tech" class="field-label">Technical Abstract &amp; Study Notes *</label>
+              <textarea id="pap-tech" rows="2" class="field-input"></textarea>
+              <p id="err-pap-tech" class="field-error"></p>
+            </div>
+            <div class="col-span-2">
+              <label for="pap-contributor" class="field-label">Contributor Name / ORCID *</label>
+              <input id="pap-contributor" type="text" class="field-input" />
+              <p id="err-pap-contributor" class="field-error"></p>
+            </div>
+          </div>
+
+          <div id="fields-tool" class="form-grid hidden">
+            <div>
+              <label for="tool-name" class="field-label">Tool or Model Name *</label>
+              <input id="tool-name" type="text" class="field-input" />
+              <p id="err-tool-name" class="field-error"></p>
+            </div>
+            <div>
+              <label for="tool-cat" class="field-label">Category *</label>
+              <select id="tool-cat" class="field-input">
+                <option value="Protein Structure & Folding">Protein Structure &amp; Folding</option>
+                <option value="De Novo Protein Design">De Novo Protein Design</option>
+                <option value="Molecular Docking & Drug AI">Molecular Docking &amp; Drug AI</option>
+                <option value="Clinical Literature & Trials AI">Clinical Literature &amp; Trials AI</option>
+                <option value="Genomics & Variant Interpretation">Genomics &amp; Variant Interpretation</option>
+              </select>
+            </div>
+            <div class="col-span-2">
+              <label for="tool-plain" class="field-label">What It Does (Plain Language) *</label>
+              <textarea id="tool-plain" rows="2" class="field-input"></textarea>
+              <p id="err-tool-plain" class="field-error"></p>
+            </div>
+            <div class="col-span-2">
+              <label for="tool-spec" class="field-label">Technical Architecture &amp; Inputs/Outputs *</label>
+              <textarea id="tool-spec" rows="2" class="field-input"></textarea>
+              <p id="err-tool-spec" class="field-error"></p>
+            </div>
+            <div>
+              <label for="tool-url" class="field-label">GitHub / Documentation URL *</label>
+              <input id="tool-url" type="text" class="field-input font-mono" />
+              <p id="err-tool-url" class="field-error"></p>
+            </div>
+            <div>
+              <label for="tool-license" class="field-label">Open-Source License</label>
+              <input id="tool-license" type="text" class="field-input font-mono" value="MIT" />
+            </div>
+            <div class="col-span-2">
+              <label for="tool-contributor" class="field-label">Contributor Name / Handle *</label>
+              <input id="tool-contributor" type="text" class="field-input" />
+              <p id="err-tool-contributor" class="field-error"></p>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="cancel-modal-btn" class="btn btn-outline">Cancel</button>
+            <button type="submit" id="save-modal-btn" class="btn btn-primary">Save to Registry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

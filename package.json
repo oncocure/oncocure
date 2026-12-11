@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
-    "build": "vite build",
-    "preview": "vite preview",
+    "build": "tsc --noEmit",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
